@@ -31,21 +31,88 @@ Lfs = {
 	Keybinds = {},
 	Windows = {},
 	Panels = {},
-	Icons = {},          -- name -> asset id (see Lfs:RegisterIcon)
+	Icons = {  -- Lucide icons (asset ids). Use the lucide name or an alias like combat / visuals / misc
+		["swords"] = "rbxassetid://81872698913435",
+		["sword"] = "rbxassetid://124448418211665",
+		["eye"] = "rbxassetid://100033680381365",
+		["settings"] = "rbxassetid://80758916183665",
+		["crosshair"] = "rbxassetid://134242818164054",
+		["user"] = "rbxassetid://81589895647169",
+		["users"] = "rbxassetid://115398113982385",
+		["zap"] = "rbxassetid://130551565616516",
+		["globe"] = "rbxassetid://114238209622913",
+		["folder"] = "rbxassetid://80846616596607",
+		["sliders-horizontal"] = "rbxassetid://85538382643347",
+		["shield"] = "rbxassetid://110987169760162",
+		["wrench"] = "rbxassetid://112148279212860",
+		["info"] = "rbxassetid://124560466474914",
+		["circle-check"] = "rbxassetid://85262178816537",
+		["triangle-alert"] = "rbxassetid://125920361880643",
+		["circle-x"] = "rbxassetid://76821953846248",
+		["circle-alert"] = "rbxassetid://83898160590116",
+		["keyboard"] = "rbxassetid://121474456068237",
+		["chart-bar"] = "rbxassetid://105389816384108",
+		["activity"] = "rbxassetid://94212016861936",
+		["search"] = "rbxassetid://121018724060431",
+		["x"] = "rbxassetid://110786993356448",
+		["chevron-down"] = "rbxassetid://134243273101015",
+		["list"] = "rbxassetid://113179976918783",
+		["list-checks"] = "rbxassetid://99809353635593",
+		["palette"] = "rbxassetid://86350350950064",
+		["bell"] = "rbxassetid://97392696311902",
+		["target"] = "rbxassetid://87563802520297",
+		["mouse-pointer-2"] = "rbxassetid://117093892862228",
+		["boxes"] = "rbxassetid://136372617578355",
+		["shapes"] = "rbxassetid://129989433311409",
+		["layers"] = "rbxassetid://81973586053257",
+		["rocket"] = "rbxassetid://87412317685854",
+		["sparkles"] = "rbxassetid://138635884129147",
+		["flame"] = "rbxassetid://98218034436456",
+		["heart"] = "rbxassetid://116559368303288",
+		["star"] = "rbxassetid://136141469398409",
+		["map-pin"] = "rbxassetid://84279202219901",
+		["package"] = "rbxassetid://97261141732706",
+		["gamepad-2"] = "rbxassetid://92483947987410",
+		["cpu"] = "rbxassetid://77549309870247",
+		["monitor"] = "rbxassetid://72664649203050",
+		["terminal"] = "rbxassetid://106783148545356",
+		["puzzle"] = "rbxassetid://136837798892463",
+		["ellipsis"] = "rbxassetid://140019550645825",
+		["menu"] = "rbxassetid://77021539815611",
+		["lock"] = "rbxassetid://134724289526879",
+		["move"] = "rbxassetid://116138709011735",
+		["text-cursor-input"] = "rbxassetid://107551944047171",
+		["component"] = "rbxassetid://110027788875080",
+		combat = "swords",
+		visuals = "eye",
+		misc = "shapes",
+		movement = "zap",
+		player = "user",
+		world = "globe",
+		config = "folder",
+		aim = "crosshair",
+		main = "sliders-horizontal",
+		stats = "chart-bar",
+		keybinds = "keyboard",
+		success = "circle-check",
+		warning = "triangle-alert",
+		error = "circle-x",
+	},
 	MenuOpen = true,
 	Unloaded = false,
 	ConfigFolder = "Lfs",
 	Theme = {
 		Accent = Color3.fromRGB(66, 153, 255),
-		Background = Color3.fromRGB(13, 13, 17),
-		Sidebar = Color3.fromRGB(16, 16, 21),
-		Section = Color3.fromRGB(20, 20, 26),
-		Element = Color3.fromRGB(30, 30, 38),
-		Hover = Color3.fromRGB(40, 40, 50),
-		Stroke = Color3.fromRGB(36, 36, 45),
-		Off = Color3.fromRGB(48, 48, 58),
-		Text = Color3.fromRGB(232, 232, 240),
-		SubText = Color3.fromRGB(135, 135, 150),
+		Background = Color3.fromRGB(23, 25, 32),
+		Sidebar = Color3.fromRGB(18, 20, 26),
+		Section = Color3.fromRGB(29, 32, 41),
+		Inset = Color3.fromRGB(21, 23, 30),
+		Element = Color3.fromRGB(38, 42, 54),
+		Hover = Color3.fromRGB(48, 53, 68),
+		Stroke = Color3.fromRGB(45, 50, 64),
+		Off = Color3.fromRGB(60, 66, 84),
+		Text = Color3.fromRGB(236, 238, 245),
+		SubText = Color3.fromRGB(142, 148, 166),
 		Success = Color3.fromRGB(80, 200, 120),
 		Warning = Color3.fromRGB(255, 184, 77),
 		Error = Color3.fromRGB(255, 90, 90),
@@ -187,7 +254,7 @@ local function DragArea(frame, onUpdate)
 end
 
 ----------------------------------------------------------------------
--- Icons  (asset ids only - see Lfs:RegisterIcon). Falls back to a small diamond.
+-- Icons (Lucide asset ids, see Lfs.Icons). Unknown names simply show no icon.
 ----------------------------------------------------------------------
 function Lfs:RegisterIcon(name, id) self.Icons[name] = id end
 function Lfs:RegisterIcons(map) for k, v in pairs(map) do self.Icons[k] = v end end
@@ -195,27 +262,26 @@ function Lfs:RegisterIcons(map) for k, v in pairs(map) do self.Icons[k] = v end 
 local function ResolveIcon(icon)
 	if type(icon) == "number" then return "rbxassetid://" .. icon end
 	if type(icon) ~= "string" or icon == "" then return nil end
-	local mapped = Lfs.Icons[icon]
-	if mapped then
-		if type(mapped) == "number" then return "rbxassetid://" .. mapped end
-		icon = mapped
+	for _ = 1, 3 do
+		local m = Lfs.Icons[icon]
+		if m == nil then break end
+		if type(m) == "number" then return "rbxassetid://" .. m end
+		icon = m
 	end
 	if icon:match("^rbxasset") then return icon end
 	if icon:match("^%d+$") then return "rbxassetid://" .. icon end
 	return nil
 end
 
+-- Returns {Instance = holder, Empty = bool, SetColor = fn}. Empty when the icon couldn't be resolved.
 local function MakeIcon(parent, icon, size, color)
 	local holder = Create("Frame", {Parent = parent, BackgroundTransparency = 1, Size = UDim2.fromOffset(size, size)})
-	local obj = {Instance = holder}
+	local obj = {Instance = holder, Empty = true, SetColor = function() end}
 	local image = ResolveIcon(icon)
 	if image then
+		obj.Empty = false
 		local img = Create("ImageLabel", {Parent = holder, Size = UDim2.fromScale(1, 1), Image = image, ImageColor3 = color})
 		function obj.SetColor(c) Tween(img, 0.2, {ImageColor3 = c}) end
-	else
-		local d = Create("Frame", {Parent = holder, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(size * 0.42, size * 0.42), Rotation = 45, BackgroundColor3 = color})
-		Corner(d, 2)
-		function obj.SetColor(c) Tween(d, 0.2, {BackgroundColor3 = c}) end
 	end
 	return obj
 end
@@ -286,9 +352,10 @@ function Lfs:Notify(opts)
 	local wrapper = Create("Frame", {Parent = self._NotifHolder, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), LayoutOrder = self._notifN})
 	local card = Create("CanvasGroup", {Parent = wrapper, BackgroundColor3 = T.Section, Size = UDim2.new(1, 0, 0, height), Position = UDim2.new(0, 60, 0, 0), GroupTransparency = 1})
 	Corner(card, 8)
-	Stroke(card, T.Stroke, 1)
-	local ic = MakeIcon(card, kind:lower(), 14, color)
-	ic.Instance.Position = UDim2.fromOffset(12, 13)
+	local cstroke = Stroke(card, T.Stroke, 1)
+	cstroke.Transparency = 1
+	local ic = MakeIcon(card, kind:lower(), 16, color)
+	ic.Instance.Position = UDim2.fromOffset(11, 12)
 	Create("TextLabel", {Parent = card, Position = UDim2.fromOffset(34, 12), Size = UDim2.new(1, -46, 0, 16), Text = title, Font = Enum_.Font.GothamBold, TextSize = 13, TextXAlignment = LEFT})
 	Create("TextLabel", {Parent = card, Position = UDim2.fromOffset(34, 31), Size = UDim2.new(1, -46, 0, textH), Text = content, Font = Enum_.Font.Gotham, TextSize = 12, TextColor3 = T.SubText, TextXAlignment = LEFT, TextYAlignment = Enum_.TextYAlignment.Top, TextWrapped = true})
 	local bar = Create("Frame", {Parent = card, Position = UDim2.new(0, 0, 1, -2), Size = UDim2.new(1, 0, 0, 2), BackgroundColor3 = color})
@@ -298,6 +365,7 @@ function Lfs:Notify(opts)
 		if dismissed then return end
 		dismissed = true
 		Tween(card, 0.25, {GroupTransparency = 1, Position = UDim2.new(0, 60, 0, 0)})
+		Tween(cstroke, 0.2, {Transparency = 1})
 		task.delay(0.15, function() Tween(wrapper, 0.25, {Size = UDim2.new(1, 0, 0, 0)}) end)
 		task.delay(0.45, function() wrapper:Destroy() end)
 	end
@@ -306,6 +374,7 @@ function Lfs:Notify(opts)
 
 	Tween(wrapper, 0.3, {Size = UDim2.new(1, 0, 0, height)})
 	Tween(card, 0.4, {GroupTransparency = 0, Position = UDim2.new(0, 0, 0, 0)})
+	Tween(cstroke, 0.4, {Transparency = 0})
 	if duration > 0 then
 		Tween(bar, duration, {Size = UDim2.new(0, 0, 0, 2)}, Enum_.EasingStyle.Linear)
 		task.delay(duration, dismiss)
@@ -611,38 +680,52 @@ end
 function Section:AddDropdown(opts)
 	opts = opts or {}
 	local T = Lfs.Theme
-	local row = self:_Row(32, opts.Name)
+	local row = self:_Row(34, opts.Name)
 	local dd = {Type = "Dropdown", Multi = opts.Multi == true, Values = opts.Values or {}, Callback = opts.Callback, Open = false, Row = row, _Items = {}}
 	dd.Value = dd.Multi and {} or nil
 
-	local head = Create("TextButton", {Parent = row, Size = UDim2.new(1, 0, 0, 32)})
-	local label = RowLabel(row, opts.Name, 32)
-	label.Size = UDim2.new(0.45, 0, 0, 32)
-	local valueLabel = Create("TextLabel", {Parent = row, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -28, 0, 0), Size = UDim2.new(0.55, -34, 0, 32), TextColor3 = T.SubText, TextSize = 12, TextXAlignment = RIGHT, TextTruncate = Enum_.TextTruncate.AtEnd, Text = "None"})
-	local chev = Create("TextLabel", {Parent = row, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -16, 0, 16), Size = UDim2.fromOffset(12, 12), Text = ">", Font = Enum_.Font.GothamBold, TextSize = 12, TextColor3 = T.SubText, Rotation = 90})
-	local scroll = Create("ScrollingFrame", {Parent = row, Position = UDim2.fromOffset(8, 36), Size = UDim2.new(1, -16, 0, 0), BackgroundTransparency = 0, BackgroundColor3 = T.Element, ScrollBarThickness = 2, ScrollBarImageColor3 = T.Hover, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum_.AutomaticSize.Y, BorderSizePixel = 0})
-	Corner(scroll, 6)
-	Pad(scroll, 3, 3, 3, 3)
-	List(scroll, 2)
+	local head = Create("TextButton", {Parent = row, Size = UDim2.new(1, 0, 0, 34)})
+	local label = RowLabel(row, opts.Name, 34)
+	label.Size = UDim2.new(0.4, 0, 0, 34)
+	local chip = Create("Frame", {Parent = row, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0, 17), Size = UDim2.new(0.6, -16, 0, 26), BackgroundColor3 = T.Element})
+	Corner(chip, 6)
+	local chipStroke = Stroke(chip, T.Stroke, 1)
+	local valueLabel = Create("TextLabel", {Parent = chip, Position = UDim2.fromOffset(10, 0), Size = UDim2.new(1, -34, 1, 0), Text = "None", TextSize = 12, TextXAlignment = LEFT, TextTruncate = Enum_.TextTruncate.AtEnd, TextColor3 = T.SubText})
+	local chev = MakeIcon(chip, "chevron-down", 14, T.SubText)
+	chev.Instance.AnchorPoint = Vector2.new(0.5, 0.5)
+	chev.Instance.Position = UDim2.new(1, -14, 0.5, 0)
 
-	local function listHeight() return math.min(#dd.Values, 6) * 26 + 6 end
-	local function openHeight() return 32 + 4 + listHeight() + 6 end
+	local scroll = Create("ScrollingFrame", {Parent = row, Position = UDim2.fromOffset(8, 40), Size = UDim2.new(1, -16, 0, 0), BackgroundTransparency = 0, BackgroundColor3 = T.Inset, ScrollBarThickness = 2, ScrollBarImageColor3 = T.Hover, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum_.AutomaticSize.Y, BorderSizePixel = 0})
+	Corner(scroll, 6)
+	Stroke(scroll, T.Stroke, 1)
+	Create("UIPadding", {Parent = scroll, PaddingTop = UDim.new(0, 3), PaddingBottom = UDim.new(0, 3)})
+	local lay = List(scroll, 2)
+	lay.HorizontalAlignment = Enum_.HorizontalAlignment.Center
+
+	local function listHeight() return math.min(#dd.Values, 6) * 28 + 6 end
+	local function openHeight() return 34 + 6 + listHeight() + 6 end
 
 	function dd:_UpdateText()
+		local txt, has = "None", false
 		if self.Multi then
 			local t = {}
 			for _, val in ipairs(self.Values) do if self.Value[val] then table.insert(t, tostring(val)) end end
-			valueLabel.Text = #t > 0 and table.concat(t, ", ") or "None"
-		else
-			valueLabel.Text = self.Value ~= nil and tostring(self.Value) or "None"
+			if #t > 0 then txt = table.concat(t, ", "); has = true end
+		elseif self.Value ~= nil then
+			txt = tostring(self.Value); has = true
 		end
+		valueLabel.Text = txt
+		valueLabel.TextColor3 = has and Lfs.Theme.Text or Lfs.Theme.SubText
 	end
 	function dd:_Refresh()
+		local A = Lfs.Theme
 		for _, it in ipairs(self._Items) do
 			local sel
 			if self.Multi then sel = self.Value[it.Value] == true else sel = (self.Value == it.Value) end
-			Tween(it.Label, 0.15, {TextColor3 = sel and Lfs.Theme.Text or Lfs.Theme.SubText})
-			Tween(it.Dot, 0.15, {BackgroundTransparency = sel and 0 or 1})
+			it.Selected = sel
+			Tween(it.Button, 0.15, {BackgroundColor3 = sel and A.Accent or A.Hover, BackgroundTransparency = sel and 0.85 or 1})
+			Tween(it.Label, 0.15, {TextColor3 = sel and A.Accent or A.SubText})
+			Tween(it.Bar, 0.15, {BackgroundTransparency = sel and 0 or 1, BackgroundColor3 = A.Accent})
 		end
 		self:_UpdateText()
 	end
@@ -669,21 +752,23 @@ function Section:AddDropdown(opts)
 	end
 	function dd:SetOpen(o)
 		self.Open = o
-		Tween(row, 0.25, {Size = UDim2.new(1, 0, 0, o and openHeight() or 32)})
-		Tween(chev, 0.25, {Rotation = o and 270 or 90})
+		Tween(row, 0.25, {Size = UDim2.new(1, 0, 0, o and openHeight() or 34)})
+		Tween(chev.Instance, 0.25, {Rotation = o and 180 or 0})
+		Tween(chipStroke, 0.2, {Color = o and Lfs.Theme.Accent or Lfs.Theme.Stroke})
 	end
 	function dd:_Build()
 		for _, c in ipairs(scroll:GetChildren()) do if c:IsA("TextButton") then c:Destroy() end end
 		self._Items = {}
 		for i, val in ipairs(self.Values) do
-			local b = Create("TextButton", {Parent = scroll, Size = UDim2.new(1, 0, 0, 24), BackgroundTransparency = 1, BackgroundColor3 = Lfs.Theme.Hover, LayoutOrder = i})
+			local b = Create("TextButton", {Parent = scroll, Size = UDim2.new(1, -6, 0, 26), BackgroundTransparency = 1, BackgroundColor3 = Lfs.Theme.Hover, LayoutOrder = i})
 			Corner(b, 5)
-			local l = Create("TextLabel", {Parent = b, Position = UDim2.fromOffset(8, 0), Size = UDim2.new(1, -24, 1, 0), Text = tostring(val), TextXAlignment = LEFT, TextSize = 12, TextColor3 = Lfs.Theme.SubText})
-			local dot = Create("Frame", {Parent = b, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -8, 0.5, 0), Size = UDim2.fromOffset(6, 6), BackgroundColor3 = Lfs.Theme.Accent, BackgroundTransparency = 1})
-			Corner(dot, 3)
-			table.insert(self._Items, {Button = b, Label = l, Dot = dot, Value = val})
-			b.MouseEnter:Connect(function() Tween(b, 0.12, {BackgroundTransparency = 0.5}) end)
-			b.MouseLeave:Connect(function() Tween(b, 0.12, {BackgroundTransparency = 1}) end)
+			local bar = Create("Frame", {Parent = b, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), Size = UDim2.fromOffset(3, 12), BackgroundColor3 = Lfs.Theme.Accent, BackgroundTransparency = 1})
+			Corner(bar, 2)
+			local l = Create("TextLabel", {Parent = b, Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -18, 1, 0), Text = tostring(val), TextXAlignment = LEFT, TextSize = 12, TextColor3 = Lfs.Theme.SubText, TextTruncate = Enum_.TextTruncate.AtEnd})
+			local it = {Button = b, Label = l, Bar = bar, Value = val, Selected = false}
+			table.insert(self._Items, it)
+			b.MouseEnter:Connect(function() if not it.Selected then Tween(b, 0.12, {BackgroundTransparency = 0.5}) end end)
+			b.MouseLeave:Connect(function() if not it.Selected then Tween(b, 0.12, {BackgroundTransparency = 1}) end end)
 			b.MouseButton1Click:Connect(function()
 				if self.Multi then
 					local new = {}
@@ -715,7 +800,9 @@ function Section:AddDropdown(opts)
 	end
 	function dd:Deserialize(v) self:Set(v) end
 
-	OnAccent(function(c) for _, it in ipairs(dd._Items) do it.Dot.BackgroundColor3 = c end end)
+	OnAccent(function() if dd.Open then chipStroke.Color = Lfs.Theme.Accent end; dd:_Refresh() end)
+	head.MouseEnter:Connect(function() Tween(chip, 0.15, {BackgroundColor3 = Lfs.Theme.Hover}) end)
+	head.MouseLeave:Connect(function() Tween(chip, 0.15, {BackgroundColor3 = Lfs.Theme.Element}) end)
 	head.MouseButton1Click:Connect(function() dd:SetOpen(not dd.Open) end)
 	dd:_Build()
 	if opts.Default ~= nil then dd:Set(opts.Default, true) end
@@ -841,8 +928,9 @@ local function NewPage(window, name)
 	local page = setmetatable({Window = window, Name = name, Sections = {}, _count = {Left = 0, Right = 0}}, Page)
 	page.Holder = Create("CanvasGroup", {Parent = window._Content, Name = name, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false})
 	local scroll = Create("ScrollingFrame", {Parent = page.Holder, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum_.AutomaticSize.Y, ScrollBarThickness = 2, ScrollBarImageColor3 = T.Hover, ScrollingDirection = Enum_.ScrollingDirection.Y, BorderSizePixel = 0})
-	Pad(scroll, 12, 4, 12, 12)
-	local cols = Create("Frame", {Parent = scroll, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum_.AutomaticSize.Y})
+	local wrap = Create("Frame", {Parent = scroll, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum_.AutomaticSize.Y})
+	Pad(wrap, 12, 4, 12, 12)
+	local cols = Create("Frame", {Parent = wrap, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum_.AutomaticSize.Y})
 	List(cols, 10, Enum_.FillDirection.Horizontal)
 	for _, side in ipairs({"Left", "Right"}) do
 		local col = Create("Frame", {Parent = cols, BackgroundTransparency = 1, Size = UDim2.new(0.5, -5, 0, 0), AutomaticSize = Enum_.AutomaticSize.Y, LayoutOrder = side == "Left" and 1 or 2})
@@ -930,9 +1018,11 @@ function Window:SetVisible(v)
 		self._Scale.Scale = self.BaseScale * 0.93
 		Tween(self._Scale, 0.3, {Scale = self.BaseScale})
 		Tween(main, 0.22, {GroupTransparency = 0}, Enum_.EasingStyle.Quad)
+		Tween(self._Stroke, 0.22, {Transparency = 0}, Enum_.EasingStyle.Quad)
 	else
 		Tween(self._Scale, 0.2, {Scale = self.BaseScale * 0.95}, Enum_.EasingStyle.Quad)
 		Tween(main, 0.18, {GroupTransparency = 1}, Enum_.EasingStyle.Quad)
+		Tween(self._Stroke, 0.15, {Transparency = 1}, Enum_.EasingStyle.Quad)
 		task.delay(0.2, function() if not self.Visible then main.Visible = false end end)
 	end
 	for _, p in ipairs(Lfs.Panels) do p:_Update() end
@@ -968,9 +1058,14 @@ function Window:AddTab(opts)
 	local bar = Create("Frame", {Parent = btn, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(3, 0), BackgroundColor3 = T.Accent})
 	Corner(bar, 2)
 	local icon = MakeIcon(btn, opts.Icon, 16, T.SubText)
-	icon.Instance.Position = UDim2.new(0, 12, 0.5, -8)
-	local label = Create("TextLabel", {Parent = btn, Position = UDim2.fromOffset(36, 0), Size = UDim2.new(1, -56, 1, 0), Text = page.Name, TextColor3 = T.SubText, TextXAlignment = LEFT})
-	local chev = Create("TextLabel", {Parent = btn, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -14, 0.5, 0), Size = UDim2.fromOffset(12, 12), Text = ">", Font = Enum_.Font.GothamBold, TextSize = 12, TextColor3 = T.SubText, Visible = false})
+	if icon.Empty then icon.Instance:Destroy() else icon.Instance.Position = UDim2.new(0, 12, 0.5, -8) end
+	local lx = icon.Empty and 14 or 36
+	local label = Create("TextLabel", {Parent = btn, Position = UDim2.fromOffset(lx, 0), Size = UDim2.new(1, -(lx + 24), 1, 0), Text = page.Name, TextColor3 = T.SubText, TextXAlignment = LEFT})
+	local chev = MakeIcon(btn, "chevron-down", 14, T.SubText)
+	chev.Instance.AnchorPoint = Vector2.new(0.5, 0.5)
+	chev.Instance.Position = UDim2.new(1, -16, 0.5, 0)
+	chev.Instance.Rotation = -90
+	chev.Instance.Visible = false
 	local subHolder = Create("Frame", {Parent = group, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), ClipsDescendants = true, LayoutOrder = 1})
 	List(subHolder, 2)
 
@@ -984,7 +1079,7 @@ function Window:AddTab(opts)
 	function page:_SetExpanded(b)
 		self.Expanded = b
 		Tween(subHolder, 0.25, {Size = UDim2.new(1, 0, 0, b and (#self.SubTabs * 28 + 2) or 0)})
-		Tween(chev, 0.25, {Rotation = b and 90 or 0})
+		Tween(chev.Instance, 0.25, {Rotation = b and 0 or -90})
 	end
 	OnAccent(function(c)
 		bar.BackgroundColor3 = c
@@ -1013,7 +1108,7 @@ function Window:AddTab(opts)
 		local sub = NewPage(window, sopts.Name or "SubTab")
 		sub.Parent = page
 		table.insert(page.SubTabs, sub)
-		chev.Visible = true
+		chev.Instance.Visible = true
 
 		local sbtn = Create("TextButton", {Parent = subHolder, Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = Lfs.Theme.Hover, BackgroundTransparency = 1, LayoutOrder = #page.SubTabs})
 		Corner(sbtn, 6)
@@ -1111,7 +1206,8 @@ function Lfs:CreateWindow(opts)
 
 	local main = Create("CanvasGroup", {Name = "Main", Parent = gui, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = opts.Size or UDim2.fromOffset(700, 470), BackgroundColor3 = T.Background, GroupTransparency = 1, Visible = false})
 	Corner(main, 10)
-	Stroke(main, T.Stroke, 1)
+	window._Stroke = Stroke(main, T.Stroke, 1)
+	window._Stroke.Transparency = 1   -- the stroke sits outside the CanvasGroup, so it is faded manually
 	window.Main = main
 	window._Scale = Create("UIScale", {Parent = main, Scale = window.BaseScale})
 
@@ -1123,12 +1219,10 @@ function Lfs:CreateWindow(opts)
 	if logoImg then
 		Create("ImageLabel", {Parent = logo, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 16, 0.5, 0), Size = UDim2.fromOffset(110, 30), Image = logoImg, ScaleType = Enum_.ScaleType.Fit})
 	else
-		local mark = MakeIcon(logo, nil, 22, T.Accent)
-		mark.Instance.Position = UDim2.new(0, 14, 0.5, -11)
-		OnAccent(function(c) mark.SetColor(c) end)
-		Create("TextLabel", {Parent = logo, Position = UDim2.fromOffset(42, 0), Size = UDim2.new(1, -50, 1, 0), Text = opts.Title or "Lfs", Font = Enum_.Font.GothamBlack, TextSize = 20, TextXAlignment = LEFT})
+		Create("TextLabel", {Parent = logo, Position = UDim2.fromOffset(18, 0), Size = UDim2.new(1, -26, 1, 0), Text = opts.Title or "Lfs", Font = Enum_.Font.GothamBlack, TextSize = 22, TextXAlignment = LEFT})
 	end
-	window._TabList = Create("ScrollingFrame", {Parent = sidebar, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 58), Size = UDim2.new(1, 0, 1, -112), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum_.AutomaticSize.Y, ScrollBarThickness = 0, BorderSizePixel = 0})
+	local tabScroll = Create("ScrollingFrame", {Parent = sidebar, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 58), Size = UDim2.new(1, 0, 1, -112), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum_.AutomaticSize.Y, ScrollBarThickness = 0, BorderSizePixel = 0})
+	window._TabList = Create("Frame", {Parent = tabScroll, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum_.AutomaticSize.Y})
 	Pad(window._TabList, 8, 2, 8, 2)
 	List(window._TabList, 2)
 
@@ -1151,16 +1245,20 @@ function Lfs:CreateWindow(opts)
 	Corner(searchHolder, 6)
 	local sStroke = Stroke(searchHolder, T.Stroke, 1)
 	window._Search = Create("TextBox", {Parent = searchHolder, Size = UDim2.fromScale(1, 1), Text = "", PlaceholderText = "Search elements", PlaceholderColor3 = T.SubText, TextSize = 12, Font = Enum_.Font.Gotham, TextXAlignment = LEFT, ClearTextOnFocus = false})
-	Pad(window._Search, 10, 0, 10, 0)
+	Pad(window._Search, 30, 0, 10, 0)
+	local sIcon = MakeIcon(searchHolder, "search", 14, T.SubText)
+	sIcon.Instance.Position = UDim2.new(0, 9, 0.5, -7)
 	window._Search.Focused:Connect(function() Tween(sStroke, 0.15, {Color = Lfs.Theme.Accent}) end)
 	window._Search.FocusLost:Connect(function() Tween(sStroke, 0.15, {Color = Lfs.Theme.Stroke}) end)
 	window._Search:GetPropertyChangedSignal("Text"):Connect(function()
 		if window.Current then window.Current:_Search(window._Search.Text) end
 	end)
-	local close = Create("TextButton", {Parent = top, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), Size = UDim2.fromOffset(28, 28), BackgroundTransparency = 1, BackgroundColor3 = T.Element, Text = "×", TextSize = 20, TextColor3 = T.SubText})
+	local close = Create("TextButton", {Parent = top, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.5, 0), Size = UDim2.fromOffset(28, 28), BackgroundTransparency = 1, BackgroundColor3 = T.Element})
 	Corner(close, 6)
-	close.MouseEnter:Connect(function() Tween(close, 0.15, {BackgroundTransparency = 0, TextColor3 = Lfs.Theme.Text}) end)
-	close.MouseLeave:Connect(function() Tween(close, 0.15, {BackgroundTransparency = 1, TextColor3 = Lfs.Theme.SubText}) end)
+	local cIcon = MakeIcon(close, "x", 14, T.SubText)
+	cIcon.Instance.Position = UDim2.new(0.5, -7, 0.5, -7)
+	close.MouseEnter:Connect(function() Tween(close, 0.15, {BackgroundTransparency = 0}); cIcon.SetColor(Lfs.Theme.Text) end)
+	close.MouseLeave:Connect(function() Tween(close, 0.15, {BackgroundTransparency = 1}); cIcon.SetColor(Lfs.Theme.SubText) end)
 	close.MouseButton1Click:Connect(function() window:SetVisible(false) end)
 
 	window._Content = Create("Frame", {Parent = main, BackgroundTransparency = 1, Position = UDim2.fromOffset(170, 52), Size = UDim2.new(1, -170, 1, -52), ClipsDescendants = true})
@@ -1187,19 +1285,24 @@ end
 ----------------------------------------------------------------------
 -- Floating panels (keybind list / stats windows)
 ----------------------------------------------------------------------
-local function NewPanel(title, position, width)
+local function NewPanel(title, position, width, iconName)
 	local T = Lfs.Theme
 	local gui = Lfs:_EnsureGui()
 	local panel = {UserVisible = true, Mode = "Always", _shown = false, Alive = true}
 	local frame = Create("CanvasGroup", {Parent = gui, Name = title, Position = position, Size = UDim2.fromOffset(width, 0), AutomaticSize = Enum_.AutomaticSize.Y, BackgroundColor3 = T.Background, GroupTransparency = 1, Visible = false})
 	Corner(frame, 8)
-	Stroke(frame, T.Stroke, 1)
+	local pstroke = Stroke(frame, T.Stroke, 1)
+	pstroke.Transparency = 1
 	List(frame, 0)
 	local bar = Create("Frame", {Parent = frame, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 28), LayoutOrder = 0})
-	local ic = MakeIcon(bar, nil, 12, T.Accent)
-	ic.Instance.Position = UDim2.fromOffset(10, 8)
-	OnAccent(function(c) ic.SetColor(c) end)
-	Create("TextLabel", {Parent = bar, Position = UDim2.fromOffset(28, 0), Size = UDim2.new(1, -36, 1, 0), Text = title, Font = Enum_.Font.GothamBold, TextSize = 12, TextXAlignment = LEFT})
+	local ic = MakeIcon(bar, iconName, 14, T.Accent)
+	local tx = 12
+	if ic.Empty then ic.Instance:Destroy() else
+		ic.Instance.Position = UDim2.fromOffset(10, 7)
+		OnAccent(function(c) ic.SetColor(c) end)
+		tx = 30
+	end
+	Create("TextLabel", {Parent = bar, Position = UDim2.fromOffset(tx, 0), Size = UDim2.new(1, -(tx + 8), 1, 0), Text = title, Font = Enum_.Font.GothamBold, TextSize = 12, TextXAlignment = LEFT})
 	Create("Frame", {Parent = frame, Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = T.Stroke, LayoutOrder = 1})
 	panel.Body = Create("Frame", {Parent = frame, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum_.AutomaticSize.Y, LayoutOrder = 2})
 	List(panel.Body, 4)
@@ -1215,8 +1318,10 @@ local function NewPanel(title, position, width)
 		if show then
 			frame.Visible = true
 			Tween(frame, 0.25, {GroupTransparency = 0})
+			Tween(pstroke, 0.25, {Transparency = 0})
 		else
 			Tween(frame, 0.2, {GroupTransparency = 1})
+			Tween(pstroke, 0.15, {Transparency = 1})
 			task.delay(0.22, function() if not self._shown then frame.Visible = false end end)
 		end
 	end
@@ -1230,7 +1335,7 @@ function Lfs:CreateKeybindList(opts)
 	if self._KeybindList then return self._KeybindList end
 	opts = opts or {}
 	local T = self.Theme
-	local p = NewPanel("Keybinds", opts.Position or UDim2.new(0, 16, 0.4, 0), opts.Width or 190)
+	local p = NewPanel("Keybinds", opts.Position or UDim2.new(0, 16, 0.4, 0), opts.Width or 190, "keyboard")
 	p.UserVisible = opts.Visible == true
 	p.Mode = opts.Mode or "Always"
 	self._KeybindList = p
@@ -1264,7 +1369,7 @@ end
 function Lfs:CreateInfoWindow(opts)
 	opts = opts or {}
 	local T = self.Theme
-	local p = NewPanel(opts.Title or "Info", opts.Position or UDim2.new(1, -216, 0.4, 0), opts.Width or 200)
+	local p = NewPanel(opts.Title or "Info", opts.Position or UDim2.new(1, -216, 0.4, 0), opts.Width or 200, opts.Icon or "chart-bar")
 	p.Mode = opts.Mode or "Always"
 	p.UserVisible = opts.Visible ~= false
 	p.Rows = {}
