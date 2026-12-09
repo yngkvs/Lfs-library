@@ -34,7 +34,73 @@ Lfs = {
 	Keybinds = {},
 	Windows = {},
 	Panels = {},
-__ICONS__
+	Icons = {  -- Lucide icons (asset ids). Use the lucide name or an alias like combat / visuals / misc
+		["swords"] = "rbxassetid://81872698913435",
+		["sword"] = "rbxassetid://124448418211665",
+		["eye"] = "rbxassetid://100033680381365",
+		["settings"] = "rbxassetid://80758916183665",
+		["crosshair"] = "rbxassetid://134242818164054",
+		["user"] = "rbxassetid://81589895647169",
+		["users"] = "rbxassetid://115398113982385",
+		["zap"] = "rbxassetid://130551565616516",
+		["globe"] = "rbxassetid://114238209622913",
+		["folder"] = "rbxassetid://80846616596607",
+		["sliders-horizontal"] = "rbxassetid://85538382643347",
+		["shield"] = "rbxassetid://110987169760162",
+		["wrench"] = "rbxassetid://112148279212860",
+		["info"] = "rbxassetid://124560466474914",
+		["circle-check"] = "rbxassetid://85262178816537",
+		["triangle-alert"] = "rbxassetid://125920361880643",
+		["circle-x"] = "rbxassetid://76821953846248",
+		["circle-alert"] = "rbxassetid://83898160590116",
+		["keyboard"] = "rbxassetid://121474456068237",
+		["chart-bar"] = "rbxassetid://105389816384108",
+		["activity"] = "rbxassetid://94212016861936",
+		["search"] = "rbxassetid://121018724060431",
+		["x"] = "rbxassetid://110786993356448",
+		["chevron-down"] = "rbxassetid://134243273101015",
+		["list"] = "rbxassetid://113179976918783",
+		["list-checks"] = "rbxassetid://99809353635593",
+		["palette"] = "rbxassetid://86350350950064",
+		["bell"] = "rbxassetid://97392696311902",
+		["target"] = "rbxassetid://87563802520297",
+		["mouse-pointer-2"] = "rbxassetid://117093892862228",
+		["boxes"] = "rbxassetid://136372617578355",
+		["shapes"] = "rbxassetid://129989433311409",
+		["layers"] = "rbxassetid://81973586053257",
+		["rocket"] = "rbxassetid://87412317685854",
+		["sparkles"] = "rbxassetid://138635884129147",
+		["flame"] = "rbxassetid://98218034436456",
+		["heart"] = "rbxassetid://116559368303288",
+		["star"] = "rbxassetid://136141469398409",
+		["map-pin"] = "rbxassetid://84279202219901",
+		["package"] = "rbxassetid://97261141732706",
+		["gamepad-2"] = "rbxassetid://92483947987410",
+		["cpu"] = "rbxassetid://77549309870247",
+		["monitor"] = "rbxassetid://72664649203050",
+		["terminal"] = "rbxassetid://106783148545356",
+		["puzzle"] = "rbxassetid://136837798892463",
+		["ellipsis"] = "rbxassetid://140019550645825",
+		["menu"] = "rbxassetid://77021539815611",
+		["lock"] = "rbxassetid://134724289526879",
+		["move"] = "rbxassetid://116138709011735",
+		["text-cursor-input"] = "rbxassetid://107551944047171",
+		["component"] = "rbxassetid://110027788875080",
+		combat = "swords",
+		visuals = "eye",
+		misc = "shapes",
+		movement = "zap",
+		player = "user",
+		world = "globe",
+		config = "folder",
+		aim = "crosshair",
+		main = "sliders-horizontal",
+		stats = "chart-bar",
+		keybinds = "keyboard",
+		success = "circle-check",
+		warning = "triangle-alert",
+		error = "circle-x",
+	},
 	MenuOpen = true,
 	Unloaded = false,
 	ConfigFolder = "Lfs",
@@ -563,6 +629,7 @@ local function BuildColorPicker(holder, container, opts, order)
 		h, s, v = color:ToHSV()
 		apply(silent)
 	end
+	cp.Ex = ex
 	function cp:SetOpen(o) ex:SetOpen(o) end
 	function cp:Serialize() return self.Value:ToHex() end
 	function cp:Deserialize(hex) local ok, c = pcall(Color3.fromHex, hex); if ok then self:Set(c) end end
@@ -931,7 +998,7 @@ function Section:AddColorPicker(opts)
 	NameLabel(header, 34, opts, 100)
 	local acc = Accessories(header, 12)
 	local cp = BuildColorPicker(holder, acc, opts, 1)
-	hit.MouseButton1Click:Connect(function() cp:SetOpen(not cp._open); cp._open = not cp._open end)
+	hit.MouseButton1Click:Connect(function() cp:SetOpen(not cp.Ex.Open) end)
 	cp.Holder = holder
 	Register(opts.Flag, cp)
 	return cp
